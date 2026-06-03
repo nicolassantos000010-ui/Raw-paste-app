@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Paste {{ paste_id }} &middot; raw-paste-host{% endblock %}
+{% block content %}
+<div class="paste-toolbar">
+    <div class="meta">
+        <span class="pill">id: {{ paste_id }}</span>
+        {% if language %}<span class="pill">{{ language }}</span>{% endif %}
+        <span class="pill">{{ views }} views</span>
+        {% if expires_at %}
+            <span class="pill" data-expires="{{ expires_at }}">expires soon</span>
+        {% else %}
+            <span class="pill">never expires</span>
+        {% endif %}
+    </div>
+    <div class="actions">
+        <a class="btn" href="{{ raw_url }}">Raw</a>
+        <button class="btn" id="copy-btn" type="button">Copy</button>
+        <a class="btn" href="/">New</a>
+    </div>
+</div>
+
+{% if request.query_params.get('token') %}
+<div class="token-banner">
+    <strong>Save your delete token.</strong> It is shown only once and lets you
+    delete this paste:
+    <code id="delete-token">{{ request.query_params.get('token') }}</code>
+    <button class="btn small" id="copy-token" type="button">Copy token</button>
+</div>
+{% endif %}
+
+<pre class="paste-content"><code id="paste-code">{{ content }}</code></pre>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/app.js"></script>
+{% endblock %}
