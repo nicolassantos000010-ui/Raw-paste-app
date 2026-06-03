@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}New paste &middot; raw-paste-host{% endblock %}
+{% block content %}
+<form class="paste-form" method="post" action="/new">
+    <label for="content">Paste content</label>
+    <textarea id="content" name="content" rows="18" spellcheck="false"
+              placeholder="Paste your text here..." required></textarea>
+
+    <div class="row">
+        <div class="field">
+            <label for="language">Language (optional)</label>
+            <input id="language" name="language" type="text" maxlength="32"
+                   placeholder="e.g. lua, python, json" />
+        </div>
+        <div class="field">
+            <label for="expires_in">Expires after</label>
+            <select id="expires_in" name="expires_in">
+                <option value="0">Never</option>
+                <option value="3600">1 hour</option>
+                <option value="86400">1 day</option>
+                <option value="604800">1 week</option>
+                <option value="2592000">30 days</option>
+            </select>
+        </div>
+    </div>
+
+    <button type="submit" class="btn primary">Create paste</button>
+</form>
+
+<section class="api-hint">
+    <h2>Programmatic use</h2>
+    <pre><code>curl -X POST {{ request.base_url }}api/paste \
+  -H "Content-Type: application/json" \
+  -d '{"content":"hello world","language":"text","expires_in":3600}'</code></pre>
+    <p>The response includes a <code>raw_url</code> (served as
+       <code>text/plain</code>) and a one-time <code>delete_token</code>.</p>
+</section>
+{% endblock %}
